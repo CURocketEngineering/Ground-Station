@@ -3,6 +3,7 @@ Run this on a MARTHA board that has just flown.
 """
 
 import os
+from datetime import datetime
 
 import pandas as pd
 import questionary
@@ -98,7 +99,7 @@ def post_flight_flow():
     # Flight name?
     flight_name = questionary.text(
         "Enter the flight name:",
-        default="default_name",
+        default=datetime.now().strftime("%Y-%m-%d_%H-%M-%S"),
     ).ask()
 
     save_folder = os.getcwd() + "/flight_data"
